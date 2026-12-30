@@ -240,7 +240,11 @@ body::before{
 .price-example s{color:#695b55;text-decoration:line-through 2px #c8083d}
 .price-example b{font-size:clamp(16px,5.4cqw,21px)}
 .price-example .reduction{color:#b10936}
-.price-example .coupon{background:#ffdf47;color:#661329;border:0;padding:11px 5%;border-radius:9px;
+.price-example .coupon{
+    color-scheme:only light;
+    background:#ffe344 linear-gradient(#ffe344,#ffe344);
+    color:#521524;-webkit-text-fill-color:currentColor;
+    border:0;padding:11px 5%;border-radius:9px;
     mask:radial-gradient(circle at left,transparent 6px,black 6.5px) left/51% 100% no-repeat,radial-gradient(circle at right,transparent 6px,black 6.5px) right/51% 100% no-repeat}
 .coupon b{border-left:1px dashed #af7922;padding-left:5%}
 .price-example span{display:block;text-align:center;font-size:13px;margin-top:7px;color:#714129}
