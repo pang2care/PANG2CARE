@@ -387,6 +387,10 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
 .footer-logo{color:var(--ink);font-size:23px;font-weight:950;margin-bottom:9px;display:flex;align-items:center;gap:14px}
 .footer-logo-mark{height:64px;width:64px;flex-shrink:0}
 .footer-info{font-size:13px;line-height:2}
+.footer-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.footer-links a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 12px;border-radius:10px;font-weight:700;color:white;background:#087643}
+.footer-links .daangn{background:#b84200}
+.footer-links a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
 .footer-right{text-align:right;font-size:13px}
 
 /* FLOATING CALL */
@@ -1657,7 +1661,10 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
 
                 전화 : 010-5641-1192<br>
 
-                <a href="https://blog.naver.com/pang2care" target="_blank" rel="noopener" style="color:#345969;text-decoration:underline">네이버 블로그 바로가기</a>
+                <div class="footer-links">
+                    <a href="https://blog.naver.com/pang2care" target="_blank" rel="noopener">네이버 블로그 바로가기</a>
+                    <a class="daangn" href="https://www.daangn.com/kr/local-profile/팡이케어-4ygzgmvs2m68/" target="_blank" rel="noopener">당근 바로가기</a>
+                </div>
 
             </div>
 
