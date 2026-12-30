@@ -241,12 +241,14 @@ body::before{
 .price-example b{font-size:clamp(16px,5.4cqw,21px)}
 .price-example .reduction{color:#b10936}
 .price-example .coupon{
+    position:relative;
     color-scheme:only light;
     background:#ffe344 linear-gradient(#ffe344,#ffe344);
     color:#521524;-webkit-text-fill-color:currentColor;
     border:0;padding:11px 5%;border-radius:9px;
     mask:radial-gradient(circle at left,transparent 6px,black 6.5px) left/51% 100% no-repeat,radial-gradient(circle at right,transparent 6px,black 6.5px) right/51% 100% no-repeat}
 .coupon b{border-left:1px dashed #af7922;padding-left:5%}
+.coupon canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .price-example span{display:block;text-align:center;font-size:13px;margin-top:7px;color:#714129}
 .price-caption,.price-value{text-align:center;color:#bd0a36;font-weight:950}
 .price-caption{font-size:15px}
@@ -1780,6 +1782,47 @@ document.querySelectorAll("#pricing a[data-service]").forEach(link => {
         document.getElementById("serviceType").value = link.dataset.service;
     });
 });
+
+// Keep the ticket and its text together when a mobile browser recolors CSS.
+// The original text remains available to screen readers and without canvas.
+if ("ResizeObserver" in window) {
+    const tickets = document.querySelectorAll(".price-example .coupon");
+    function drawTicket(ticket) {
+        const {width, height} = ticket.getBoundingClientRect();
+        if (!width || !height || ticket.firstChild.textContent.trim() === "") return;
+        const amount = ticket.querySelector("b");
+        const canvas = ticket.querySelector("canvas") || document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+        const scale = Math.min(window.devicePixelRatio || 1, 3);
+        canvas.width = Math.ceil(width * scale);
+        canvas.height = Math.ceil(height * scale);
+        ctx.scale(scale, scale);
+        ctx.fillStyle = "#ffe344";
+        ctx.fillRect(0, 0, width, height);
+        const divider = amount.offsetLeft;
+        ctx.strokeStyle = "#af7922";
+        ctx.setLineDash([3, 3]);
+        ctx.moveTo(divider, 9);
+        ctx.lineTo(divider, height - 9);
+        ctx.stroke();
+        ctx.textBaseline = "middle";
+        ctx.fillStyle = "#521524";
+        function label(element, text, x, maxWidth) {
+            const style = getComputedStyle(element);
+            ctx.font = style.fontWeight + " " + style.fontSize + " " + style.fontFamily;
+            ctx.fillText(text, x, height / 2, maxWidth);
+        }
+        label(ticket, ticket.firstChild.textContent.trim(), width * .05, divider - width * .08);
+        ctx.textAlign = "right";
+        label(amount, amount.textContent, width * .95, width * .92 - divider);
+        canvas.setAttribute("aria-hidden", "true");
+        if (!canvas.parentNode) ticket.append(canvas);
+    }
+    const ticketObserver = new ResizeObserver(entries => entries.forEach(e => drawTicket(e.target)));
+    tickets.forEach(ticket => ticketObserver.observe(ticket));
+    document.fonts.ready.then(() => tickets.forEach(drawTicket));
+}
 
 (async function loadCustomPrices(){
     const amounts = {};
