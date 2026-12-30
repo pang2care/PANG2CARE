@@ -60,12 +60,15 @@ header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px soli
 .nav{height:76px;gap:20px;justify-content:space-between}
 .logo{font-size:28px;font-weight:950;letter-spacing:-2px;white-space:nowrap}
 .logo-mark{height:44px;width:44px;margin-right:8px}
+.wordmark{width:126px;height:auto}
+.footer-logo .wordmark{width:158px}
 .menu{gap:clamp(14px,1.6vw,25px);font-size:15px;font-weight:800}
 .menu a:hover,.menu a:focus-visible{color:#00796e}
 .mobile-book,.menu-toggle{display:none}
 @media(max-width:1050px){
   .nav{height:64px;gap:10px}
-  .logo{font-size:clamp(21px,5.9vw,26px)}
+  .logo .wordmark{width:clamp(80px,calc(92vw - 198px),110px)}
+  .mobile-book{white-space:nowrap}
   .logo-mark{width:36px;height:36px;margin-right:6px}
   .mobile-book{display:block;margin-left:auto;background:#00786e;color:white;font-size:14px;padding:7px 14px;border-radius:10px;font-weight:900}
   .menu-toggle{display:grid;place-items:center;background:none;border:0;color:inherit;width:40px;height:44px;cursor:pointer}
@@ -455,8 +458,8 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
     <div class="container nav">
 
         <a href="#" class="logo">
-            <img src="images/logo-mascot.png" alt="팡이케어 로고" class="logo-mark">
-            팡이케어
+            <img src="images/logo-mascot.png" alt="" class="logo-mark">
+            <img src="images/wordmark.png" alt="팡이케어" class="wordmark" width="2159" height="728">
         </a>
 
         <a class="mobile-book" href="#contact">예약하기</a>
@@ -1645,8 +1648,8 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
         <div>
 
             <div class="footer-logo">
-                <img src="images/logo-mascot.png" alt="팡이케어 로고" class="footer-logo-mark">
-                팡이케어
+                <img src="images/logo-mascot.png" alt="" class="footer-logo-mark">
+                <img src="images/wordmark.png" alt="팡이케어" class="wordmark" width="2159" height="728">
             </div>
 
             <div class="footer-info">
