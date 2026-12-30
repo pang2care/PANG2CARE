@@ -270,13 +270,26 @@ section{padding:105px 0}
     background:radial-gradient(#ffffff18 1px,transparent 1.5px) 0 0/10px 10px,#c8083d
 }
 .price-poster h4{font-size:clamp(17px,6cqw,23px);letter-spacing:-.04em}
-.price-label{display:inline-block;background:#ffdf47;color:#68132b;border-radius:6px;padding:4px 12px;margin:9px 0 2px;font-size:13px;font-weight:900}
-.price-poster svg{position:absolute;width:27%;right:3%;top:12%;height:76%}
-.price-value{font-size:clamp(26px,11.8cqw,48px);font-weight:950;letter-spacing:-.055em;color:#fff331;line-height:1.3}
-.price-value small{font-size:14px;color:white;margin-left:4px;letter-spacing:0}
-.price-card p{font-size:14px;line-height:1.6;color:#493833;margin:16px 5%}
+.price-label{color:#fff331;font-size:clamp(25px,9cqw,36px);font-weight:950;line-height:1.4}
+.price-label small{font-size:13px;margin-left:8px;color:white}
+.price-poster svg{position:absolute;width:25%;right:4%;top:12%;height:76%}
+.price-example{margin:4px 5% 10px;font-size:14px;font-weight:750}
+.price-example div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 0}
+.price-example div+div{border-top:1px dashed #dfcfae}
+.price-example s{color:#695b55;text-decoration:line-through 2px #c8083d}
+.price-example b{font-size:clamp(16px,5.4cqw,21px)}
+.price-example .reduction{color:#b10936}
+.price-example .coupon{background:#ffdf47;color:#661329;border:0;padding:11px 5%;border-radius:9px;
+    mask:radial-gradient(circle at left,transparent 6px,black 6.5px) left/51% 100% no-repeat,radial-gradient(circle at right,transparent 6px,black 6.5px) right/51% 100% no-repeat}
+.coupon b{border-left:1px dashed #af7922;padding-left:5%}
+.price-example span{display:block;text-align:center;font-size:13px;margin-top:7px;color:#714129}
+.price-caption,.price-value{text-align:center;color:#bd0a36;font-weight:950}
+.price-caption{font-size:15px}
+.price-value{font-size:clamp(30px,11.8cqw,46px);letter-spacing:-.055em;line-height:1.25}
+.price-value small{font-size:14px;margin-left:4px;letter-spacing:0}
+.price-card p{font-size:13px;text-align:center;line-height:1.55;color:#493833;margin:10px 4% 14px}
 .price-card a{
-    display:flex;justify-content:space-between;align-items:center;
+    display:flex;justify-content:center;align-items:center;gap:8px;
     margin:auto 5% 16px;padding:11px 16px;min-height:46px;border-radius:12px;
     background:#b10936;color:white;font-size:15px;font-weight:850
 }
@@ -821,7 +834,7 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
             <div>
                 <p>물티슈 QR코드를 통해 방문하셨나요?<br>
                 팡이케어 공식 예약 홈페이지에 오신 것을 환영합니다.</p>
-                <strong>별도의 쿠폰 등록 없이 혜택이 적용된 가격으로 예약하세요.</strong>
+                <strong>모든 고객에게 동일한 예약가가 적용됩니다. 할인 계산은 가상 예시이며 별도 추가 할인은 없습니다.</strong>
             </div>
         </aside>
 
@@ -833,36 +846,60 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
                     <article class="price-card">
                         <div class="price-poster">
                             <h4>벽걸이 에어컨</h4>
-                            <span class="price-label">팡이케어 특별가</span>
-                            <div class="price-value" data-price="wall">70,000원</div>
+                            <div class="price-label">50% 할인<small>가상 예시</small></div>
                             <svg viewBox="0 0 100 100" aria-hidden="true" fill="white" stroke="#122d43" stroke-width="3" stroke-linecap="round">
                                 <rect x="6" y="23" width="88" height="38" rx="8"/><path d="M14 51h72v9H14z" fill="#7fe6fa"/><path d="M65 32h15"/><path d="M25 70l-5 12m30-12v17m25-17 5 12" stroke="#9af5ff"/>
                             </svg>
                         </div>
+                        <div class="price-example" data-example-price="70000">
+                            <div>할인 전 가격 예시 <s>160,000원</s></div>
+                            <div class="reduction">50% 할인 <b>−80,000원</b></div>
+                            <div>50% 적용가 <b>80,000원</b></div>
+                            <div class="coupon">예약 추가 할인 <b>−10,000원</b></div>
+                            <span>예시 기준 총 90,000원 절약</span>
+                        </div>
+                        <div class="price-caption">최종 예약가</div>
+                        <div class="price-value" data-price="wall">70,000원</div>
                         <p>완전 분해 · 고압 세척 · 살균 및 소독</p>
                         <a href="#contact" data-service="벽걸이" aria-label="벽걸이 에어컨 예약하기">예약하기 <span aria-hidden="true">→</span></a>
                     </article>
                     <article class="price-card">
                         <div class="price-poster">
                             <h4>스탠드 에어컨</h4>
-                            <span class="price-label">팡이케어 특별가</span>
-                            <div class="price-value" data-price="stand">110,000원</div>
+                            <div class="price-label">50% 할인<small>가상 예시</small></div>
                             <svg viewBox="0 0 100 100" aria-hidden="true" fill="white" stroke="#122d43" stroke-width="3" stroke-linecap="round">
                                 <rect x="30" y="4" width="40" height="92" rx="10"/><circle cx="50" cy="25" r="14" fill="#87efff"/><circle cx="50" cy="58" r="14" fill="#87efff"/><path d="M39 86h22"/>
                             </svg>
                         </div>
+                        <div class="price-example" data-example-price="110000">
+                            <div>할인 전 가격 예시 <s>240,000원</s></div>
+                            <div class="reduction">50% 할인 <b>−120,000원</b></div>
+                            <div>50% 적용가 <b>120,000원</b></div>
+                            <div class="coupon">예약 추가 할인 <b>−10,000원</b></div>
+                            <span>예시 기준 총 130,000원 절약</span>
+                        </div>
+                        <div class="price-caption">최종 예약가</div>
+                        <div class="price-value" data-price="stand">110,000원</div>
                         <p>완전 분해 · 송풍팬과 냉각핀 세척 · 살균 및 소독</p>
                         <a href="#contact" data-service="스탠드" aria-label="스탠드 에어컨 예약하기">예약하기 <span aria-hidden="true">→</span></a>
                     </article>
                     <article class="price-card featured">
                         <div class="price-poster">
                             <h4>2in1 세트</h4>
-                            <span class="price-label">팡이케어 특별가</span>
-                            <div class="price-value" data-price="combo">160,000원</div>
+                            <div class="price-label">50% 할인<small>가상 예시</small></div>
                             <svg viewBox="0 0 100 100" aria-hidden="true" fill="white" stroke="#122d43" stroke-width="3" stroke-linecap="round">
                                 <g transform="translate(-3 2) scale(.69)"><rect x="6" y="23" width="88" height="38" rx="8"/><path d="M14 51h72v9H14z" fill="#7fe6fa"/><path d="M65 32h15"/><path d="M25 70l-5 12m30-12v17m25-17 5 12" stroke="#9af5ff"/></g><g transform="translate(38 7) scale(.89)"><rect x="30" y="4" width="40" height="92" rx="10"/><circle cx="50" cy="25" r="14" fill="#87efff"/><circle cx="50" cy="58" r="14" fill="#87efff"/><path d="M39 86h22"/></g>
                             </svg>
                         </div>
+                        <div class="price-example" data-example-price="160000">
+                            <div>할인 전 가격 예시 <s>340,000원</s></div>
+                            <div class="reduction">50% 할인 <b>−170,000원</b></div>
+                            <div>50% 적용가 <b>170,000원</b></div>
+                            <div class="coupon">예약 추가 할인 <b>−10,000원</b></div>
+                            <span>예시 기준 총 180,000원 절약</span>
+                        </div>
+                        <div class="price-caption">최종 예약가</div>
+                        <div class="price-value" data-price="combo">160,000원</div>
                         <p>벽걸이와 스탠드 동시 분해 · 고압 세척 · 살균 및 소독</p>
                         <div id="setSaving" hidden>개별 합계 <s></s> <strong></strong></div>
                         <a href="#contact" data-service="벽걸이 + 스탠드" aria-label="2in1 세트 예약하기">예약하기 <span aria-hidden="true">→</span></a>
@@ -876,36 +913,60 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
                     <article class="price-card">
                         <div class="price-poster">
                             <h4>천장형 1Way</h4>
-                            <span class="price-label">팡이케어 특별가</span>
-                            <div class="price-value" data-price="ceiling1way">90,000원</div>
+                            <div class="price-label">50% 할인<small>가상 예시</small></div>
                             <svg viewBox="0 0 100 100" aria-hidden="true" fill="white" stroke="#122d43" stroke-width="3" stroke-linecap="round">
                                 <rect x="4" y="26" width="92" height="46" rx="5"/><path d="M11 35h78v16H11zM11 61h78v7H11z" fill="#9beaff"/><path d="M28 79v9m22-9v13m22-13v9" stroke="#9beaff"/>
                             </svg>
                         </div>
+                        <div class="price-example" data-example-price="90000">
+                            <div>할인 전 가격 예시 <s>200,000원</s></div>
+                            <div class="reduction">50% 할인 <b>−100,000원</b></div>
+                            <div>50% 적용가 <b>100,000원</b></div>
+                            <div class="coupon">예약 추가 할인 <b>−10,000원</b></div>
+                            <span>예시 기준 총 110,000원 절약</span>
+                        </div>
+                        <div class="price-caption">최종 예약가</div>
+                        <div class="price-value" data-price="ceiling1way">90,000원</div>
                         <p>1방향 · 패널 분해 · 필터와 드레인판 세척 · 고압 세척</p>
                         <a href="#contact" data-service="시스템" aria-label="천장형 1Way 예약하기">예약하기 <span aria-hidden="true">→</span></a>
                     </article>
                     <article class="price-card">
                         <div class="price-poster">
                             <h4>천장형 4Way</h4>
-                            <span class="price-label">팡이케어 특별가</span>
-                            <div class="price-value" data-price="ceiling4way">110,000원</div>
+                            <div class="price-label">50% 할인<small>가상 예시</small></div>
                             <svg viewBox="0 0 100 100" aria-hidden="true" fill="white" stroke="#122d43" stroke-width="3" stroke-linecap="round">
                                 <rect x="9" y="9" width="82" height="82" rx="8"/><rect x="26" y="26" width="48" height="48" rx="4" fill="#9beaff"/><path d="M25 17h50M25 83h50M17 25v50M83 25v50M34 37h32M34 50h32M34 63h32"/>
                             </svg>
                         </div>
+                        <div class="price-example" data-example-price="110000">
+                            <div>할인 전 가격 예시 <s>240,000원</s></div>
+                            <div class="reduction">50% 할인 <b>−120,000원</b></div>
+                            <div>50% 적용가 <b>120,000원</b></div>
+                            <div class="coupon">예약 추가 할인 <b>−10,000원</b></div>
+                            <span>예시 기준 총 130,000원 절약</span>
+                        </div>
+                        <div class="price-caption">최종 예약가</div>
+                        <div class="price-value" data-price="ceiling4way">110,000원</div>
                         <p>4방향 · 패널 분해 · 필터와 드레인판 세척 · 고압 세척</p>
                         <a href="#contact" data-service="시스템" aria-label="천장형 4Way 예약하기">예약하기 <span aria-hidden="true">→</span></a>
                     </article>
                     <article class="price-card">
                         <div class="price-poster">
                             <h4>업소용 에어컨</h4>
-                            <span class="price-label">팡이케어 특별가</span>
-                            <div class="price-value" data-price="commercial">140,000원<small>부터</small></div>
+                            <div class="price-label">50% 할인<small>가상 예시</small></div>
                             <svg viewBox="0 0 100 100" aria-hidden="true" fill="white" stroke="#122d43" stroke-width="3" stroke-linecap="round">
                                 <rect x="21" y="5" width="58" height="90" rx="4"/><path d="M27 12h46v22H27z" fill="#87efff"/><path d="M27 20h46M27 27h46M30 65h40M30 72h40M30 79h40M30 86h40"/>
                             </svg>
                         </div>
+                        <div class="price-example" data-example-price="140000">
+                            <div>할인 전 가격 예시 <s>300,000원</s></div>
+                            <div class="reduction">50% 할인 <b>−150,000원</b></div>
+                            <div>50% 적용가 <b>150,000원</b></div>
+                            <div class="coupon">예약 추가 할인 <b>−10,000원</b></div>
+                            <span>예시 기준 총 160,000원 절약</span>
+                        </div>
+                        <div class="price-caption">최종 예약가</div>
+                        <div class="price-value" data-price="commercial">140,000원<small>부터</small></div>
                         <p>매장·사무실용 제품의 상태 확인 후 세척 범위 상담</p>
                         <a href="#contact" data-service="업소용" aria-label="업소용 에어컨 예약하기">예약하기 <span aria-hidden="true">→</span></a>
                     </article>
@@ -1862,6 +1923,12 @@ document.querySelectorAll("#pricing a[data-service]").forEach(link => {
             const key = el.dataset.price;
             const value = Number(prices[key]);
             if(!Number.isSafeInteger(value) || value <= 0) return;
+            const card = el.closest(".price-card");
+            const example = card.querySelector(".price-example");
+            if(value !== Number(example.dataset.examplePrice)){
+                example.hidden = true;
+                card.querySelector(".price-label").textContent = "공식 예약가";
+            }
             amounts[key] = value;
             el.firstChild.textContent = value.toLocaleString("ko-KR") + "원";
         });
