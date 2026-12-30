@@ -259,19 +259,27 @@ section{padding:105px 0}
 .price-groups{display:flex;flex-direction:column;gap:50px}
 .price-group-label{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:950;color:var(--ink);margin-bottom:18px}
 .price-group-label .num{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:var(--cyan-2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
-.price-grid{display:grid;gap:16px}
-.price-grid.cols-3{grid-template-columns:repeat(3,1fr)}
-.price-grid.cols-2{grid-template-columns:repeat(2,1fr)}
-.price-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 22px 26px;text-align:center;position:relative;transition:.3s;box-shadow:0 7px 24px rgba(4,27,39,.035)}
-.price-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
-.price-card.featured{border-color:rgba(25,199,216,.45)}
-.price-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--orange);color:#fff;font-size:11px;font-weight:850;padding:5px 14px;border-radius:999px;white-space:nowrap}
-.price-card h3{font-size:18px;font-weight:950;margin-bottom:6px}
-.price-card .price-desc{font-size:13px;color:var(--muted);line-height:1.6;min-height:40px;margin-bottom:16px}
-.price-tags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:18px}
-.price-tags span{background:#edfafa;color:var(--cyan-2);font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px}
-.price-value{font-size:27px;font-weight:950;color:var(--orange)}
-.price-value small{font-size:13px;font-weight:800;color:var(--muted);margin-left:2px}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.price-card{
+    display:flex;flex-direction:column;align-items:stretch;
+    padding:24px;border:1px solid var(--line);border-radius:20px;
+    background:white;box-shadow:0 7px 24px rgba(4,27,39,.04);word-break:keep-all
+}
+.price-card h4{font-size:19px;letter-spacing:-.6px}
+.price-value{color:#006f81;font-size:clamp(29px,3vw,36px);font-weight:950;letter-spacing:-1.4px;line-height:1.4}
+.price-value small{font-size:14px;margin-left:5px;letter-spacing:0}
+.price-card p{font-size:14px;line-height:1.6;color:#475f6b;margin:8px 0 18px}
+.price-card a{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-top:auto;padding:11px 16px;min-height:46px;border-radius:12px;
+    background:#e5f7f8;color:#005b69;font-size:15px;font-weight:850
+}
+.price-card a span{font-size:20px;line-height:1}
+.price-card.featured{background:var(--navy-2);color:white}
+.featured .price-value{color:var(--lime)}
+.price-card.featured p{color:#d3edf0}
+#setSaving{margin:0 0 16px;border-top:1px dashed #78a8b2;padding-top:12px;color:var(--lime);font-size:14px;font-weight:800}
+.price-card.featured a,.price-card a:is(:hover,:focus-visible){background:var(--cyan);color:var(--navy)}
 .price-note{margin-top:44px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 28px;font-size:13.5px;color:var(--muted);line-height:2}
 .price-note strong{color:var(--ink);font-weight:900}
 .price-note-title{font-size:13px;font-weight:950;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;gap:6px}
@@ -442,7 +450,7 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
   .why-grid{grid-template-columns:1fr;gap:38px}
   .process-grid{grid-template-columns:repeat(3,1fr)}
   .process-grid:before{display:none}
-  .price-grid.cols-3{grid-template-columns:1fr 1fr}
+  .price-grid{grid-template-columns:1fr 1fr}
   .detail-grid{grid-template-columns:1fr 1fr}
   .review-grid{grid-template-columns:1fr 1fr}
   .gallery-grid{grid-template-columns:repeat(3,1fr)}
@@ -473,7 +481,9 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
   .section-title{margin-bottom:33px}
   .section-title h2{font-size:30px;letter-spacing:-2px}
   .service-grid,.detail-grid,.review-grid{grid-template-columns:1fr}
-  .price-grid.cols-3,.price-grid.cols-2{grid-template-columns:1fr}
+  .price-grid{grid-template-columns:1fr;gap:12px}
+  .price-card{padding:18px}
+  .price-card p{margin:4px 0 12px}
   .price-note{padding:20px 18px}
   .why-box{min-height:270px}
   .why-box-inner h2{font-size:30px}
@@ -814,141 +824,54 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
         <div class="price-groups">
 
             <div class="price-group reveal">
-
-                <div class="price-group-label">
-                    <span class="num">1</span>
-                    가정용 에어컨 청소 비용
+                <h3 class="price-group-label"><span class="num">1</span>가정용 에어컨</h3>
+                <div class="price-grid">
+                    <article class="price-card">
+                        <h4>벽걸이 에어컨</h4>
+                        <div class="price-value" data-price="wall">70,000원<small>부터</small></div>
+                        <p>완전 분해 · 고압 세척 · 살균 및 소독</p>
+                        <a href="#contact" data-service="벽걸이" aria-label="벽걸이 에어컨 예약하기">예약하기 <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="price-card">
+                        <h4>스탠드 에어컨</h4>
+                        <div class="price-value" data-price="stand">120,000원<small>부터</small></div>
+                        <p>완전 분해 · 송풍팬과 냉각핀 세척 · 살균 및 소독</p>
+                        <a href="#contact" data-service="스탠드" aria-label="스탠드 에어컨 예약하기">예약하기 <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="price-card featured">
+                        <h4>2in1 세트</h4>
+                        <div class="price-value" data-price="combo">170,000원<small>부터</small></div>
+                        <p>벽걸이와 스탠드 동시 분해 · 고압 세척 · 살균 및 소독</p>
+                        <div id="setSaving" hidden></div>
+                        <a href="#contact" data-service="벽걸이 + 스탠드" aria-label="2in1 세트 예약하기">예약하기 <span aria-hidden="true">→</span></a>
+                    </article>
                 </div>
-
-                <div class="price-grid cols-3">
-
-                    <div class="price-card">
-
-                        <h3>벽걸이 에어컨</h3>
-
-                        <p class="price-desc">
-                            완전 분해 + 고압 세척 + 살균·소독
-                        </p>
-
-                        <div class="price-tags">
-                            <span>완전 분해</span>
-                            <span>고압 세척</span>
-                            <span>살균·소독</span>
-                        </div>
-
-                        <div class="price-value" data-price="wall">
-                            70,000원<small>~</small>
-                        </div>
-
-                    </div>
-
-
-                    <div class="price-card">
-
-                        <h3>스탠드 에어컨</h3>
-
-                        <p class="price-desc">
-                            완전 분해 + 송풍팬·냉각핀 세척 + 살균
-                        </p>
-
-                        <div class="price-tags">
-                            <span>완전 분해</span>
-                            <span>송풍팬·냉각핀 세척</span>
-                            <span>살균·소독</span>
-                        </div>
-
-                        <div class="price-value" data-price="stand">
-                            120,000원<small>~</small>
-                        </div>
-
-                    </div>
-
-
-                    <div class="price-card featured">
-
-                        <div class="price-badge">세트 할인 적용</div>
-
-                        <h3>2in1 (벽걸이+스탠드)</h3>
-
-                        <p class="price-desc">
-                            동시 분해 세척 (가장 인기 있는 구성)
-                        </p>
-
-                        <div class="price-tags">
-                            <span>동시 분해</span>
-                            <span>고압 세척</span>
-                            <span>살균·소독</span>
-                        </div>
-
-                        <div class="price-value" data-price="combo">
-                            170,000원<small>~</small>
-                        </div>
-
-                    </div>
-
-                </div>
-
             </div>
-
 
             <div class="price-group reveal">
-
-                <div class="price-group-label">
-                    <span class="num">2</span>
-                    천장형(시스템) 에어컨 청소 비용
+                <h3 class="price-group-label"><span class="num">2</span>시스템 · 업소용 에어컨</h3>
+                <div class="price-grid">
+                    <article class="price-card">
+                        <h4>천장형 1Way</h4>
+                        <div class="price-value" data-price="ceiling1way">90,000원<small>부터</small></div>
+                        <p>1방향 · 패널 분해 · 필터와 드레인판 세척 · 고압 세척</p>
+                        <a href="#contact" data-service="시스템" aria-label="천장형 1Way 예약하기">예약하기 <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="price-card">
+                        <h4>천장형 4Way</h4>
+                        <div class="price-value" data-price="ceiling4way">110,000원<small>부터</small></div>
+                        <p>4방향 · 패널 분해 · 필터와 드레인판 세척 · 고압 세척</p>
+                        <a href="#contact" data-service="시스템" aria-label="천장형 4Way 예약하기">예약하기 <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="price-card">
+                        <h4>업소용 에어컨</h4>
+                        <div class="price-value" data-price="commercial">150,000원<small>부터</small></div>
+                        <p>매장·사무실용 제품의 상태 확인 후 세척 범위 상담</p>
+                        <a href="#contact" data-service="업소용" aria-label="업소용 에어컨 예약하기">예약하기 <span aria-hidden="true">→</span></a>
+                    </article>
                 </div>
-
-                <div class="price-grid cols-2">
-
-                    <div class="price-card">
-
-                        <h3>1방향 (1 Way) 천장형</h3>
-
-                        <p class="price-desc">
-                            패널·필터·드레인판 분해 및 고압 세척
-                        </p>
-
-                        <div class="price-tags">
-                            <span>패널 분해</span>
-                            <span>필터 세척</span>
-                            <span>드레인판 세척</span>
-                            <span>고압 세척</span>
-                        </div>
-
-                        <div class="price-value" data-price="ceiling1way">
-                            90,000원<small>~</small>
-                        </div>
-
-                    </div>
-
-
-                    <div class="price-card">
-
-                        <h3>4방향 (4 Way) 천장형</h3>
-
-                        <p class="price-desc">
-                            상업용·대형 공간 시스템 에어컨 정밀 세척
-                        </p>
-
-                        <div class="price-tags">
-                            <span>패널 분해</span>
-                            <span>필터 세척</span>
-                            <span>드레인판 세척</span>
-                            <span>고압 세척</span>
-                        </div>
-
-                        <div class="price-value" data-price="ceiling4way">
-                            110,000원<small>~</small>
-                        </div>
-
-                    </div>
-
-                </div>
-
             </div>
-
         </div>
-
 
         <div class="price-note reveal">
 
@@ -1871,16 +1794,37 @@ document.getElementById("customAlertOverlay").addEventListener("click", function
 
 /* 관리자가 "가격표 관리"에서 가격을 바꾼 적이 있으면 불러와서 교체합니다.
    실패하거나 아직 바꾼 적이 없으면 화면에 미리 적힌 기본 가격을 그대로 보여줍니다. */
+document.querySelectorAll(".price-card a[data-service]").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("serviceType").value = link.dataset.service;
+    });
+});
+
 (async function loadCustomPrices(){
+    const amounts = {};
+    const saving = document.getElementById("setSaving");
+    function updateSaving(){
+        const diff = amounts.wall + amounts.stand - amounts.combo;
+        saving.hidden = !(diff > 0);
+        saving.textContent = diff > 0 ? "개별 기본요금보다 " + diff.toLocaleString("ko-KR") + "원 절약" : "";
+    }
+    const labels = document.querySelectorAll(".price-value[data-price]");
+    labels.forEach(el => {
+        amounts[el.dataset.price] = Number(el.firstChild.textContent.replace(/[,원]/g, ""));
+    });
+    updateSaving();
     try{
         const prices = await apiGetPrices();
-        document.querySelectorAll("[data-price]").forEach(el => {
+        labels.forEach(el => {
             const key = el.dataset.price;
-            if(prices[key] == null) return;
-            el.innerHTML = Number(prices[key]).toLocaleString("ko-KR") + "원<small>~</small>";
+            const value = Number(prices[key]);
+            if(!Number.isSafeInteger(value) || value <= 0) return;
+            amounts[key] = value;
+            el.firstChild.textContent = value.toLocaleString("ko-KR") + "원";
         });
+        updateSaving();
     }catch(err){
-        /* 무시: 기본 가격을 계속 보여줍니다. */
+        /* 가격 조회 실패 시 기본 요금 유지 */
     }
 })();
 
