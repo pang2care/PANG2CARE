@@ -154,21 +154,28 @@ body::before{
 
 /* WHY */
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.why-box{
-  min-height:390px;border-radius:28px;padding:40px;display:flex;align-items:center;justify-content:center;
-  color:var(--ink);position:relative;overflow:hidden;box-shadow:var(--shadow);
-  background-color:#effaff;
-  background-image:
-    radial-gradient(circle,#fffffff2,#effaffcf 65%,#effaff99),
-    url('images/whybox-bg.jpg');
-  background-size:cover,cover;
-  background-position:center,center;
-  background-repeat:no-repeat;
+.why-box{position:relative;overflow:hidden;border-radius:26px;box-shadow:var(--shadow);background:#d6fbff;isolation:isolate}
+.why-box img{display:block;width:100%;height:auto}
+.why-effects{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.why-toggle{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border:1px solid #fff;border-radius:50%;background:#ffffffdb;color:#075062;font-size:18px;cursor:pointer}
+.why-dust{opacity:0}
+.why-spray,.why-wind{opacity:0;fill:none;stroke:#fff;stroke-linecap:round}
+.why-spray{stroke-width:10;stroke-dasharray:1 48 3 36}
+.why-wind{stroke-width:8;stroke-dasharray:130 650}
+.why-star{fill:white;stroke:#00b9ed;stroke-width:5;transform-box:fill-box;transform-origin:center;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .why-dust{animation:rinse 7s infinite}
+  .why-spray{animation:mist 7s infinite linear}
+  .why-wind{animation:breeze 7s infinite ease-out}
+  .why-star{animation:glint 7s infinite}
+  .why-effects *{animation-play-state:paused}
+  .why-box.playing:not(.paused) .why-effects *{animation-play-state:running}
 }
-.why-box:before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;right:-120px;top:-120px;border:1px solid rgba(25,199,216,.3);box-shadow:0 0 0 35px rgba(25,199,216,.04),0 0 0 75px rgba(25,199,216,.025)}
-.why-box-inner{text-align:center;position:relative;z-index:1}
-.why-box-inner h2{font-size:40px;line-height:1.35;letter-spacing:-1.5px;font-weight:950;color:var(--ink);margin-bottom:16px}
-.why-box-inner p{color:#345969;font-size:17px;line-height:1.85}
+@media(prefers-reduced-motion:reduce){.why-toggle{display:none}}
+@keyframes rinse{0%,24%,100%{opacity:1}43%,91%{opacity:0}}
+@keyframes mist{0%,14%,48%,100%{opacity:0}14%{stroke-dashoffset:0}20%,29%,41%{opacity:1}33%{opacity:.15}48%{stroke-dashoffset:-850}}
+@keyframes glint{0%,40%,68%,100%{opacity:0;transform:scale(.15)}51%{opacity:1;transform:scale(1.2)}58%{opacity:.95;transform:scale(.85)}}
+@keyframes breeze{0%,56%,88%,100%{opacity:0}56%{stroke-dashoffset:140}64%{opacity:.9}88%{stroke-dashoffset:-580}}
 .why-list{display:flex;flex-direction:column;gap:20px}
 .why-item{display:flex;gap:16px;padding:16px;border-radius:16px;transition:.25s}
 .why-item:hover{background:#edf8f9;transform:translateX(5px)}
@@ -431,8 +438,6 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
   .service-grid,.detail-grid,.review-grid{grid-template-columns:1fr}
   .price-grid{grid-template-columns:1fr;gap:12px}
   .price-note{padding:20px 18px}
-  .why-box{min-height:270px}
-  .why-box-inner h2{font-size:30px}
   .process-grid{grid-template-columns:1fr 1fr}
   .gallery-grid{grid-template-columns:repeat(2,1fr)}
   .form-row{grid-template-columns:1fr}
@@ -861,22 +866,31 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
         <div class="why-grid">
 
             <div class="why-box">
-
-                <div class="why-box-inner">
-
-                    <h2>
-                        에어컨만 봅니다.
-                    </h2>
-
-                    <p>
-                        여러 청소 서비스를 늘어놓기보다<br>
-                        에어컨 청소 하나에 집중합니다.
-                    </p>
-
-                </div>
-
+                <h2><img src="images/mascot-cleaning.png" width="1254" height="1254" loading="lazy"
+                    alt="에어컨만 봅니다. 팡이케어 캐릭터가 분무기로 에어컨을 청소하는 모습"></h2>
+                <svg class="why-effects" viewBox="0 0 1254 1254" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="clean-panel">
+                            <stop offset=".62" stop-color="#e6f4ff"/>
+                            <stop offset="1" stop-color="#e6f4ff" stop-opacity="0"/>
+                        </radialGradient>
+                        <path id="spark" d="M0 -60 Q8 -8 55 0 Q8 8 0 60 Q-8 8 -55 0 Q-8 -8 0 -60Z"/>
+                    </defs>
+                    <path fill="url(#clean-panel)" d="M900 362 L1096 333 1097 487 900 498Z"/>
+                    <g class="why-dust" fill="#526579">
+                        <path opacity=".24" d="M921 456q-14-26 19-28 8-35 45-20 18-31 47-7 50-10 48 30 17 34-41 31-27 24-62 5-34 16-56-11"/>
+                        <circle cx="1043" cy="423" r="12"/><circle cx="1007" cy="449" r="8"/>
+                        <circle cx="966" cy="425" r="7"/><circle cx="1023" cy="384" r="5"/>
+                        <circle cx="945" cy="452" r="5"/><circle cx="1065" cy="451" r="5"/>
+                    </g>
+                    <path class="why-spray" d="M650 708 Q850 530 1045 396 M650 713 Q865 590 1080 452 M650 718 Q875 612 1050 484 M650 710 Q800 562 966 427"/>
+                    <g transform="translate(1003 423)"><use class="why-star" href="#spark"/></g>
+                    <g transform="translate(493 461) scale(.65)"><use class="why-star" href="#spark" style="animation-delay:.35s"/></g>
+                    <g transform="translate(814 326) scale(.46)"><use class="why-star" href="#spark" style="animation-delay:.65s"/></g>
+                    <path class="why-wind" d="M876 564 Q880 772 1158 839 M806 576 Q813 859 1088 937"/>
+                </svg>
+                <button type="button" class="why-toggle" hidden aria-label="청소 애니메이션 일시정지">Ⅱ</button>
             </div>
-
 
             <div class="why-list">
 
@@ -2001,6 +2015,17 @@ revealItems.forEach((el, i) => {
     el.style.transitionDelay = (i % 4) * 90 + "ms";
 });
 
+const cleaningScene = document.querySelector(".why-box");
+const motionButton = cleaningScene.querySelector(".why-toggle");
+motionButton.hidden = false;
+motionButton.addEventListener("click", () => {
+    const paused = cleaningScene.classList.toggle("paused");
+    motionButton.textContent = paused ? "▶" : "Ⅱ";
+    motionButton.setAttribute("aria-label", paused ? "청소 애니메이션 재생" : "청소 애니메이션 일시정지");
+});
+new IntersectionObserver(([entry]) => {
+    cleaningScene.classList.toggle("playing", entry.isIntersecting);
+}).observe(cleaningScene);
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if(entry.isIntersecting){
