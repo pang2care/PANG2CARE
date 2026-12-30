@@ -157,7 +157,6 @@ body::before{
 .why-box{position:relative;overflow:hidden;border-radius:26px;box-shadow:var(--shadow);background:#d6fbff;isolation:isolate}
 .why-box img{display:block;width:100%;height:auto}
 .why-effects{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.why-toggle{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border:1px solid #fff;border-radius:50%;background:#ffffffdb;color:#075062;font-size:18px;cursor:pointer}
 .why-dust{opacity:0}
 .why-spray,.why-wind{opacity:0;fill:none;stroke:#fff;stroke-linecap:round}
 .why-spray{stroke-width:10;stroke-dasharray:1 48 3 36}
@@ -168,10 +167,7 @@ body::before{
   .why-spray{animation:mist 7s infinite linear}
   .why-wind{animation:breeze 7s infinite ease-out}
   .why-star{animation:glint 7s infinite}
-  .why-effects *{animation-play-state:paused}
-  .why-box.playing:not(.paused) .why-effects *{animation-play-state:running}
 }
-@media(prefers-reduced-motion:reduce){.why-toggle{display:none}}
 @keyframes rinse{0%,24%,100%{opacity:1}43%,91%{opacity:0}}
 @keyframes mist{0%,14%,48%,100%{opacity:0}14%{stroke-dashoffset:0}20%,29%,41%{opacity:1}33%{opacity:.15}48%{stroke-dashoffset:-850}}
 @keyframes glint{0%,40%,68%,100%{opacity:0;transform:scale(.15)}51%{opacity:1;transform:scale(1.2)}58%{opacity:.95;transform:scale(.85)}}
@@ -895,7 +891,6 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
                     <g transform="translate(814 326) scale(.46)"><use class="why-star" href="#spark" style="animation-delay:.65s"/></g>
                     <path class="why-wind" d="M876 564 Q880 772 1158 839 M806 576 Q813 859 1088 937"/>
                 </svg>
-                <button type="button" class="why-toggle" hidden aria-label="청소 애니메이션 일시정지">Ⅱ</button>
             </div>
 
             <div class="why-list">
@@ -2062,17 +2057,6 @@ revealItems.forEach((el, i) => {
     el.style.transitionDelay = (i % 4) * 90 + "ms";
 });
 
-const cleaningScene = document.querySelector(".why-box");
-const motionButton = cleaningScene.querySelector(".why-toggle");
-motionButton.hidden = false;
-motionButton.addEventListener("click", () => {
-    const paused = cleaningScene.classList.toggle("paused");
-    motionButton.textContent = paused ? "▶" : "Ⅱ";
-    motionButton.setAttribute("aria-label", paused ? "청소 애니메이션 재생" : "청소 애니메이션 일시정지");
-});
-new IntersectionObserver(([entry]) => {
-    cleaningScene.classList.toggle("playing", entry.isIntersecting);
-}).observe(cleaningScene);
 const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if(entry.isIntersecting){
