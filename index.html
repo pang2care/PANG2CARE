@@ -237,6 +237,25 @@ section{padding:105px 0}
 
 /* PRICING */
 .pricing{background:#f0f7f8}
+.booking-benefit{
+    display:flex;align-items:center;justify-content:center;gap:32px;
+    margin:0 auto 36px;padding:26px 24px;border-radius:20px;
+    background:linear-gradient(115deg,var(--navy),#104859);
+    color:white;word-break:keep-all;text-wrap:balance;
+}
+.booking-benefit h3{display:flex;align-items:center;gap:12px;font-size:27px;line-height:1.3;letter-spacing:-1px}
+.booking-benefit img{width:148px;height:auto;filter:drop-shadow(0 6px 18px #19c7d84d)}
+.booking-benefit h3 span{display:block;color:var(--lime);font-size:1.18em}
+.booking-benefit div{border-left:1px dashed #73a6b4;padding-left:32px}
+.booking-benefit p{font-size:15px;line-height:1.65;color:#e2f5fa}
+.booking-benefit strong{display:block;margin-top:6px;color:var(--lime);line-height:1.5}
+@media(max-width:900px){
+    .booking-benefit h3{font-size:clamp(20px,5vw,26px);text-align:left;gap:8px}
+    .booking-benefit img{width:clamp(84px,26vw,125px)}
+    .booking-benefit{flex-direction:column;gap:14px;text-align:center;padding:22px 16px;margin-bottom:28px}
+    .booking-benefit div{border-left:0;border-top:1px dashed #73a6b4;padding:14px 0 0}
+    .booking-benefit p{font-size:14px}
+}
 .price-groups{display:flex;flex-direction:column;gap:50px}
 .price-group-label{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:950;color:var(--ink);margin-bottom:18px}
 .price-group-label .num{width:26px;height:26px;flex-shrink:0;border-radius:50%;background:var(--cyan-2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900}
@@ -779,6 +798,18 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
 
         </div>
 
+
+        <aside class="booking-benefit" aria-labelledby="booking-benefit-title">
+            <h3 id="booking-benefit-title">
+                <img src="images/booking-gift.png" alt="" width="420" height="420" loading="lazy">
+                <b>팡이케어 <span>공식 예약 혜택</span></b>
+            </h3>
+            <div>
+                <p>물티슈 QR코드를 통해 방문하셨나요?<br>
+                팡이케어 공식 예약 홈페이지에 오신 것을 환영합니다.</p>
+                <strong>별도의 쿠폰 등록 없이 혜택이 적용된 가격으로 예약하세요.</strong>
+            </div>
+        </aside>
 
         <div class="price-groups">
 
