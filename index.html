@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="google-site-verification" content="SvfCek0kx-Ib47qGxTMNZ1FBWIITDNfv0l-mKRb8V1Q" />
 
@@ -114,9 +115,14 @@ header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px soli
 
 /* SECTIONS */
 section{padding:105px 0}
-.services,.reviews{background:#fff}
-.process{background:#f0f7f8}
-.faq,.contact{background:var(--paper)}
+/* Keep the daylight photo visible behind the content on mobile browsers. */
+body{isolation:isolate}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(#f1fbffb8,#ffffffd9),url('images/hero-daylight.jpg') center/cover no-repeat;
+}
+.process,.pricing,.contact{background:#dff8ff40}
+
 .section-title{text-align:center;margin-bottom:48px}
 .section-title .small{
   display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;
@@ -143,17 +149,14 @@ section{padding:105px 0}
 .service-card p{font-size:14px;color:var(--muted);line-height:1.75}
 .service-tag{display:inline-block;align-self:flex-start;margin-top:auto;padding:5px 10px;background:#edfafa;color:var(--cyan-2);border-radius:999px;font-size:11px;font-weight:850}
 
-/* WHY
-   배경 사진(images/whybox-bg.jpg)은 히어로와 같은 Unsplash License 사진(출처 표기 없이
-   상업적 사용 가능)을 다른 영역으로 크롭한 것. 중앙 정렬 문구 대비를 위해 어두운
-   그라데이션을 사진 위에 얹음. */
+/* WHY */
 .why-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
 .why-box{
   min-height:390px;border-radius:28px;padding:40px;display:flex;align-items:center;justify-content:center;
-  color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);
-  background-color:#071d2b;
+  color:var(--ink);position:relative;overflow:hidden;box-shadow:var(--shadow);
+  background-color:#effaff;
   background-image:
-    radial-gradient(circle at 50% 50%,rgba(5,18,28,.8) 0%,rgba(5,18,28,.4) 62%,rgba(5,18,28,.1) 100%),
+    radial-gradient(circle,#fffffff2,#effaffcf 65%,#effaff99),
     url('images/whybox-bg.jpg');
   background-size:cover,cover;
   background-position:center,center;
@@ -161,8 +164,8 @@ section{padding:105px 0}
 }
 .why-box:before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;right:-120px;top:-120px;border:1px solid rgba(25,199,216,.3);box-shadow:0 0 0 35px rgba(25,199,216,.04),0 0 0 75px rgba(25,199,216,.025)}
 .why-box-inner{text-align:center;position:relative;z-index:1}
-.why-box-inner h2{font-size:40px;line-height:1.35;letter-spacing:-1.5px;font-weight:950;color:#fff;margin-bottom:16px}
-.why-box-inner p{color:#b9d0d8;font-size:17px;line-height:1.85}
+.why-box-inner h2{font-size:40px;line-height:1.35;letter-spacing:-1.5px;font-weight:950;color:var(--ink);margin-bottom:16px}
+.why-box-inner p{color:#345969;font-size:17px;line-height:1.85}
 .why-list{display:flex;flex-direction:column;gap:20px}
 .why-item{display:flex;gap:16px;padding:16px;border-radius:16px;transition:.25s}
 .why-item:hover{background:#edf8f9;transform:translateX(5px)}
@@ -184,19 +187,19 @@ section{padding:105px 0}
 .process-item p{font-size:13px;color:var(--muted)}
 
 /* PRICING */
-.pricing{background:#f0f7f8}
+
 .booking-benefit{
     display:flex;align-items:center;justify-content:center;gap:32px;
     margin:0 auto 36px;padding:26px 24px;border-radius:20px;
-    background:linear-gradient(115deg,var(--navy),#104859);
-    color:white;word-break:keep-all;text-wrap:balance;
+    background:linear-gradient(115deg,#fff,#d8f7f6);
+    color:var(--ink);word-break:keep-all;text-wrap:balance;
 }
 .booking-benefit h3{display:flex;align-items:center;gap:12px;font-size:27px;line-height:1.3;letter-spacing:-1px}
 .booking-benefit img{width:148px;height:auto;filter:drop-shadow(0 6px 18px #19c7d84d)}
-.booking-benefit h3 span{display:block;color:var(--lime);font-size:1.18em}
+.booking-benefit h3 span{display:block;color:#006b62;font-size:1.18em}
 .booking-benefit div{border-left:1px dashed #73a6b4;padding-left:32px}
-.booking-benefit p{font-size:15px;line-height:1.65;color:#e2f5fa}
-.booking-benefit strong{display:block;margin-top:6px;color:var(--lime);line-height:1.5}
+.booking-benefit p{font-size:15px;line-height:1.65;color:#345969}
+.booking-benefit strong{display:block;margin-top:6px;color:#006b62;line-height:1.5}
 @media(max-width:900px){
     .booking-benefit h3{font-size:clamp(20px,5vw,26px);text-align:left;gap:8px}
     .booking-benefit img{width:clamp(84px,26vw,125px)}
@@ -285,22 +288,22 @@ section{padding:105px 0}
 .review small{color:#8a979d;font-size:12px}
 
 /* CTA — 리모컨 디스플레이 */
-.cta{padding:80px 40px;background:linear-gradient(135deg,#061a28,#0a5265);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta{padding:80px 40px;background:#d8f6fc66;color:var(--ink);text-align:center;position:relative;overflow:hidden}
 .cta:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;right:-160px;top:-200px;border:1px solid rgba(25,199,216,.16);box-shadow:0 0 0 44px rgba(25,199,216,.03);pointer-events:none}
 .cta:after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;left:-140px;bottom:-180px;border:1px solid rgba(184,239,101,.14);pointer-events:none}
 .cta .container{position:relative;z-index:1}
 
 .cta-remote-shell{max-width:620px;margin:0 auto}
-.cta-remote-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:1.6px;color:#8fd6de;text-transform:uppercase;margin-bottom:18px}
-.cta-remote-device{display:inline-block;width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:26px 30px 22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.cta-remote-eyebrow{font-size:11.5px;font-weight:800;letter-spacing:1.6px;color:#345969;text-transform:uppercase;margin-bottom:18px}
+.cta-remote-device{display:inline-block;width:100%;background:#ffffffed;border:1px solid #c1e9ef;border-radius:26px;padding:26px 30px 22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--shadow)}
 
-.cta-lcd{background:#04191e;border-radius:14px;padding:22px 28px;border:1px solid rgba(25,199,216,.28);box-shadow:inset 0 0 22px rgba(25,199,216,.10)}
-.cta-lcd-top{display:flex;justify-content:space-between;align-items:center;font-family:"Share Tech Mono",Consolas,monospace;font-size:11px;color:#3f7f88;letter-spacing:.08em;margin-bottom:10px}
+.cta-lcd{background:#e0f7f7;border-radius:14px;padding:22px 28px;border:1px solid rgba(25,199,216,.28);box-shadow:inset 0 0 22px rgba(25,199,216,.10)}
+.cta-lcd-top{display:flex;justify-content:space-between;align-items:center;font-family:"Share Tech Mono",Consolas,monospace;font-size:11px;color:#28616a;letter-spacing:.08em;margin-bottom:10px}
 .cta-lcd-dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 8px rgba(184,239,101,.9);animation:ctaBlink 1.6s ease-in-out infinite}
 @keyframes ctaBlink{0%,100%{opacity:1}50%{opacity:.35}}
 
 .cta-lcd-msg{position:relative;height:44px}
-.cta-lcd-msg span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Share Tech Mono",Consolas,monospace;font-size:22px;color:#7fe9f2;letter-spacing:.03em;text-shadow:0 0 14px rgba(25,199,216,.55);opacity:0;animation:ctaLcdCycle 9s infinite}
+.cta-lcd-msg span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Share Tech Mono",Consolas,monospace;font-size:22px;color:#006b62;letter-spacing:.03em;opacity:0;animation:ctaLcdCycle 9s infinite}
 .cta-lcd-msg span:nth-child(1){animation-delay:0s}
 .cta-lcd-msg span:nth-child(2){animation-delay:3s}
 .cta-lcd-msg span:nth-child(3){animation-delay:6s}
@@ -316,8 +319,8 @@ section{padding:105px 0}
 }
 
 .cta-remote-copy{margin-top:26px;margin-bottom:26px}
-.cta-remote-copy h2{font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.03em;color:#fff;margin-bottom:10px}
-.cta-remote-copy p{color:#a9c7ce;font-size:14.5px;margin-bottom:0}
+.cta-remote-copy h2{font-size:clamp(24px,3vw,32px);font-weight:900;letter-spacing:-.03em;color:var(--ink);margin-bottom:10px}
+.cta-remote-copy p{color:#345969;font-size:14.5px;margin-bottom:0}
 
 .cta-remote-btn{width:100%;max-width:420px;margin:0 auto;display:flex;align-items:center;justify-content:center;gap:10px;padding:17px 20px;border-radius:99px;border:none;cursor:pointer;background:linear-gradient(180deg,#22dcee,#0a91a5);color:#062126;font-weight:900;font-size:15.5px;letter-spacing:-.01em;box-shadow:0 14px 30px rgba(10,145,165,.35),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .2s,box-shadow .2s;font-family:inherit}
 .cta-remote-btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(10,145,165,.45),inset 0 1px 0 rgba(255,255,255,.4)}
@@ -325,7 +328,7 @@ section{padding:105px 0}
 .cta-remote-btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 .cta-remote-btn .ring{width:8px;height:8px;border-radius:50%;background:#062126;opacity:.5}
 
-.cta-remote-sub{margin-top:14px;font-size:12px;color:#7d99a0}
+.cta-remote-sub{margin-top:14px;font-size:12px;color:#345969}
 
 /* CONTACT */
 .contact-box{max-width:800px;margin:auto;background:#fff;padding:40px;border-radius:24px;border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -378,10 +381,10 @@ section{padding:105px 0}
 .custom-alert-btn:hover{transform:translateY(-2px);background:#0b5366}
 
 /* FOOTER */
-footer{background:#04131d;color:#91aeb7;padding:45px 0;position:relative}
+footer{background:#e5f6fc;color:#345969;padding:45px 0;position:relative}
 footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),var(--lime))}
 .footer-inner{display:flex;justify-content:space-between;gap:30px}
-.footer-logo{color:#fff;font-size:23px;font-weight:950;margin-bottom:9px;display:flex;align-items:center;gap:14px}
+.footer-logo{color:var(--ink);font-size:23px;font-weight:950;margin-bottom:9px;display:flex;align-items:center;gap:14px}
 .footer-logo-mark{height:64px;width:64px;flex-shrink:0}
 .footer-info{font-size:13px;line-height:2}
 .footer-right{text-align:right;font-size:13px}
@@ -1652,7 +1655,7 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
 
                 전화 : 010-5641-1192<br>
 
-                <a href="https://blog.naver.com/pang2care" target="_blank" rel="noopener" style="color:#91aeb7;text-decoration:underline">네이버 블로그 바로가기</a>
+                <a href="https://blog.naver.com/pang2care" target="_blank" rel="noopener" style="color:#345969;text-decoration:underline">네이버 블로그 바로가기</a>
 
             </div>
 
