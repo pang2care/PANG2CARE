@@ -43,126 +43,74 @@ content="팡이케어는 에어컨 청소만을 전문으로 합니다. 벽걸�
   --shadow-lg:0 32px 90px rgba(4,27,39,.17);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:only light}
 body{
   font-family:"Noto Sans KR","Malgun Gothic",Arial,sans-serif;
   color:var(--ink);background:var(--paper);line-height:1.7;
-  letter-spacing:-.025em;overflow-x:hidden;
+  letter-spacing:-.025em;overflow-x:clip;
 }
 a{text-decoration:none;color:inherit}
 button,input,select,textarea{font:inherit}
 .container{width:min(1180px,92%);margin:auto}
 
 /* HEADER */
-header{
-  position:fixed;inset:0 0 auto;z-index:1000;
-  background:rgba(7,27,41,.88);border-bottom:1px solid rgba(255,255,255,.08);
-  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+header{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--line);color:#082843}
+.nav,.logo,.menu{display:flex;align-items:center}
+.nav{height:76px;gap:20px;justify-content:space-between}
+.logo{font-size:28px;font-weight:950;letter-spacing:-2px;white-space:nowrap}
+.logo-mark{height:44px;width:44px;margin-right:8px}
+.menu{gap:clamp(14px,1.6vw,25px);font-size:15px;font-weight:800}
+.menu a:hover,.menu a:focus-visible{color:#00796e}
+.mobile-book,.menu-toggle{display:none}
+@media(max-width:1050px){
+  .nav{height:64px;gap:10px}
+  .logo{font-size:clamp(21px,5.9vw,26px)}
+  .logo-mark{width:36px;height:36px;margin-right:6px}
+  .mobile-book{display:block;margin-left:auto;background:#00786e;color:white;font-size:14px;padding:7px 14px;border-radius:10px;font-weight:900}
+  .menu-toggle{display:grid;place-items:center;background:none;border:0;color:inherit;width:40px;height:44px;cursor:pointer}
+  .menu{display:none;position:absolute;top:100%;left:0;width:100%;padding:8px 5%;background:white;box-shadow:var(--shadow);max-height:70vh;overflow:auto}
+  .menu-toggle[aria-expanded="true"] + .menu{display:grid;gap:0}
+  .menu a{padding:11px 0;border-top:1px solid var(--line)}
 }
-.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:28px}
-.logo{
-  font-size:28px;font-weight:950;letter-spacing:-2px;color:#fff;position:relative;
-  white-space:nowrap;display:flex;align-items:center;gap:10px
-}
-.logo-mark{height:46px;width:46px;flex-shrink:0}
-.logo span{color:var(--cyan)}
-.logo:after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--lime);margin:0 0 5px 5px;box-shadow:0 0 18px rgba(184,239,101,.8)}
-.menu{display:flex;align-items:center;gap:25px;font-size:15px;font-weight:800;color:rgba(255,255,255,.82)}
-.menu a{position:relative;padding:28px 0;transition:.25s}
-.menu a:after{content:"";position:absolute;left:0;right:100%;bottom:19px;height:2px;background:var(--cyan);transition:.25s}
-.menu a:hover{color:#fff}.menu a:hover:after{right:0}
 
-/* TICKER */
-.ticker{margin-top:78px;overflow:hidden;white-space:nowrap;background:#05131e;border-bottom:1px solid rgba(255,255,255,.06);padding:10px 0}
-.ticker-track{display:inline-block;padding-left:100%;animation:ticker 28s linear infinite}
-.ticker-track span{color:#bfe9ee;font-size:12px;font-weight:800;letter-spacing:.4px;margin-right:42px}
-@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-
-/* HERO
-   배경 사진(images/hero-bg.jpg)은 Unsplash License(출처 표기 없이 상업적 사용 가능) 사진을
-   히어로 비율에 맞게 크롭·압축한 것. 왼쪽 문구 위에는 어두운 그라데이션을 얹어 대비를 확보함. */
+/* HERO */
 .hero{
-  min-height:770px;padding:105px 0 115px;display:flex;align-items:center;
-  position:relative;overflow:hidden;color:#fff;
-  background-color:#061722;
-  background-image:
-    linear-gradient(100deg,rgba(4,14,22,.93) 0%,rgba(5,19,29,.82) 30%,rgba(6,23,34,.5) 58%,rgba(6,23,34,.28) 100%),
-    radial-gradient(circle at 92% 85%,rgba(184,239,101,.10),transparent 22%),
-    url('images/hero-bg.jpg');
-  background-size:auto,auto,cover;
-  background-position:center,center,center 35%;
-  background-repeat:no-repeat;
+  padding:0;color:#082843;background:#e9f7ff;
+  background-image:linear-gradient(90deg,#f1faff 0%,#edf9ff 32%,transparent 54%),url('images/hero-daylight.jpg');
+  background-position:center,right center;background-size:cover,62% auto;background-repeat:no-repeat
 }
-.hero:before{
-  content:"";position:absolute;inset:0;opacity:.35;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
-  background-size:54px 54px;
-  mask-image:linear-gradient(90deg,#000,transparent 80%);
+.hero-content{padding:clamp(78px,10vw,155px) 0}
+.hero-kicker{font-size:18px;font-weight:900;color:#006b62}
+.hero h1{font-size:clamp(38px,4.65vw,68px);line-height:1.22;letter-spacing:-.068em;margin:16px 0 38px;font-weight:950}
+.hero h1 strong{display:block;color:#00766e}
+.hero-buttons{display:flex;gap:12px}
+.hero-buttons .btn{gap:10px;font-size:17px;letter-spacing:-.04em}
+.hero-buttons .btn-primary{background:#00786e;color:white;box-shadow:0 6px 16px #005e581a}
+.hero-buttons .btn-secondary{background:#fff;color:#092b47;border:2px solid #00786e}
+.hero-buttons svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero-proof{background:white;text-align:center;padding:14px 4% 0;color:#205468;font-size:14px}
+.hero-proof ~ .services{padding-top:48px}
+.hero-proof summary{cursor:pointer;font-weight:800;width:fit-content;margin:auto;padding:7px}
+.hero-proof img{display:block;width:min(100%,520px);margin:12px auto;border-radius:14px}
+@media(max-width:900px){
+  .hero{background:linear-gradient(0deg,white 0 126px,transparent 190px),url('images/hero-daylight.jpg') center top/100% auto no-repeat,#fff}
+  .hero-content{padding:6vw 0 0}
+  .hero-kicker{font-size:clamp(14px,4vw,20px);margin-left:3%}
+  .hero h1{font-size:clamp(27px,7.6vw,56px);margin:1.8vw 0 0 3%}
+  .hero-buttons{display:grid;gap:9px;margin-top:58vw}
+  .hero-buttons .btn{padding:12px 10px}
+  .hero-proof ~ .services{padding-top:32px}
+  .services .section-title :is(h2,p){word-break:keep-all;text-wrap:balance}
 }
-.hero:after{
-  content:"";position:absolute;width:520px;height:520px;right:-170px;bottom:-260px;border-radius:50%;
-  border:1px solid rgba(25,199,216,.18);box-shadow:0 0 0 45px rgba(25,199,216,.035),0 0 0 100px rgba(25,199,216,.025)
-}
-.hero .container{position:relative;z-index:2}
-.hero-content{width:58%;padding-left:5px}
-.live-badge{
-  display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:999px;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
-  color:#c6f9fc;font-size:12px;font-weight:800;margin-bottom:17px
-}
-.pulse-dot{width:8px;height:8px;border-radius:50%;background:#55e39b;box-shadow:0 0 0 0 rgba(85,227,155,.6);animation:pulse 1.8s infinite}
-@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(85,227,155,0)}100%{box-shadow:0 0 0 0 rgba(85,227,155,0)}}
-.badge{
-  display:inline-flex;padding:8px 13px;border-radius:7px;background:rgba(25,199,216,.12);
-  border:1px solid rgba(25,199,216,.24);color:#78eaf3;font-size:10px;font-weight:900;letter-spacing:1.3px;margin-bottom:19px
-}
-.hero h1{font-size:clamp(45px,5.3vw,68px);line-height:1.10;letter-spacing:-4.5px;margin-bottom:23px;font-weight:950}
-.hero h1 strong{
-  color:#fff;background:linear-gradient(transparent 67%,rgba(184,239,101,.7) 67%,rgba(184,239,101,.7) 91%,transparent 91%);
-}
-.hero p{font-size:18px;line-height:1.9;color:#b9cbd3;max-width:650px;margin-bottom:31px}
-.hero-buttons{display:flex;gap:11px;flex-wrap:wrap}
 .btn{
   display:inline-flex;align-items:center;justify-content:center;padding:15px 23px;border-radius:12px;
   font-weight:900;font-size:14px;transition:.25s;position:relative;overflow:hidden
 }
 .btn-primary{background:var(--cyan);color:#06202b;box-shadow:0 15px 38px rgba(25,199,216,.24)}
 .btn-primary:hover{transform:translateY(-3px);box-shadow:0 20px 45px rgba(25,199,216,.34)}
-.btn-secondary{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:#fff}
-.btn-secondary:hover{background:#fff;color:var(--navy);transform:translateY(-3px)}
 .btn-primary:after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 4s infinite}
 @keyframes shine{0%,55%{left:-80%}75%,100%{left:130%}}
 
-.hero-card{width:42%;display:flex;justify-content:center}
-.aircon-box{
-  width:385px;height:455px;padding:26px;border-radius:28px;
-  background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.16);
-  box-shadow:var(--shadow-lg);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
-  position:relative;overflow:hidden;transform:rotate(1.5deg);transition:.4s
-}
-.aircon-box:hover{transform:rotate(0) translateY(-8px)}
-.aircon-box:before{content:"";position:absolute;width:220px;height:220px;right:-100px;top:-100px;border-radius:50%;background:rgba(25,199,216,.18);filter:blur(5px)}
-.aircon{height:215px;border-radius:20px;position:relative;overflow:hidden;background:#e9f3f5;margin-bottom:24px;box-shadow:0 18px 45px rgba(0,0,0,.22)}
-.aircon-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.aircon-box h3{font-size:25px;color:#fff;margin-bottom:7px;font-weight:950}
-.aircon-box p{font-size:14px;color:#b9cbd3;line-height:1.8}
-.hero-blob{position:absolute;border-radius:50%;filter:blur(12px);opacity:.35;pointer-events:none;animation:floatBlob 14s ease-in-out infinite}
-.hero-blob.b1{width:310px;height:310px;top:-120px;right:12%;background:#16c7d8}
-.hero-blob.b2{width:210px;height:210px;bottom:-90px;left:3%;background:#0c7eb1;animation-delay:-4s}
-.hero-blob.b3{width:150px;height:150px;top:38%;right:32%;background:#b8ef65;animation-delay:-2s}
-@keyframes floatBlob{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-18px,22px) scale(1.08)}}
-
-/* TRUST */
-.trust{position:relative;z-index:5}
-.trust-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);text-align:center;
-  background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);
-  padding:25px 10px;margin-top:-48px
-}
-.trust-item{padding:4px 15px;border-right:1px solid var(--line)}
-.trust-item:last-child{border:none}
-.trust-item strong{display:block;font-size:18px;margin-bottom:2px;font-weight:950}
-.trust-item span{font-size:13px;color:var(--muted);font-weight:700}
 
 /* SECTIONS */
 section{padding:105px 0}
@@ -454,16 +402,6 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
 
 /* MOBILE */
 @media(max-width:900px){
-  .menu{gap:14px;font-size:12px}
-  .menu a{padding:28px 0}
-  .hero{min-height:auto;padding:105px 0 90px}
-  .hero .container{flex-direction:column!important;align-items:stretch!important}
-  .hero-content,.hero-card{width:100%}
-  .hero-content{text-align:center;padding:0}
-  .hero p{margin-left:auto;margin-right:auto}
-  .hero-buttons{justify-content:center}
-  .hero-card{margin-top:20px}
-  .aircon-box{margin:auto;max-width:385px;width:100%}
   .service-grid{grid-template-columns:1fr 1fr}
   .why-grid{grid-template-columns:1fr;gap:38px}
   .process-grid{grid-template-columns:repeat(3,1fr)}
@@ -476,25 +414,7 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
   .footer-right{text-align:left}
 }
 @media(max-width:680px){
-  header{position:sticky}
-  .nav{height:auto;min-height:66px;padding:9px 0;flex-wrap:wrap;gap:4px}
-  .logo{font-size:25px}
-  .menu{display:flex;width:100%;overflow-x:auto;justify-content:flex-start;gap:19px;padding:3px 0 7px;white-space:nowrap;scrollbar-width:none}
-  .menu::-webkit-scrollbar{display:none}
-  .menu a{padding:3px 0;font-size:12px}
-  .menu a:after{bottom:-3px}
-  .ticker{margin-top:0}
-  .hero{padding:54px 0 78px}
-  .hero h1{font-size:41px;letter-spacing:-3px}
-  .hero p{font-size:15px;line-height:1.8}
-  .hero-buttons{display:grid;grid-template-columns:1fr;gap:8px}
   .btn{width:100%;padding:15px 18px}
-  .hero-card{margin-top:12px}
-  .aircon-box{height:390px;padding:23px}
-  .aircon{height:175px}
-  .trust-grid{grid-template-columns:1fr;margin-top:-28px;padding:8px 18px}
-  .trust-item{padding:14px 5px;border-right:0;border-bottom:1px solid var(--line)}
-  .trust-item:last-child{border-bottom:0}
   section{padding:75px 0}
   .section-title{margin-bottom:33px}
   .section-title h2{font-size:30px;letter-spacing:-2px}
@@ -529,10 +449,16 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
 
         <a href="#" class="logo">
             <img src="images/logo.png" alt="팡이케어 로고" class="logo-mark">
-            팡이<span>케어</span>
+            팡이케어
         </a>
 
-        <nav class="menu">
+        <a class="mobile-book" href="#contact">예약하기</a>
+        <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-menu" aria-label="메뉴 열기">
+            <svg width="26" height="24" viewBox="0 0 26 24" aria-hidden="true">
+                <path d="M2 4h22M2 12h22M2 20h22" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+        </button>
+        <nav class="menu" id="site-menu" aria-label="주 메뉴">
             <a href="#service">청소 서비스</a>
             <a href="#pricing">가격표</a>
             <a href="#why">왜 팡이케어인가</a>
@@ -546,129 +472,45 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
 </header>
 
 
-<!-- TICKER -->
-
-<div class="ticker">
-    <div class="ticker-track">
-        <span>에어컨 분해청소 전문</span>
-        <span>내부 오염 확인</span>
-        <span>청소 전·후 확인</span>
-        <span>꼼꼼한 마무리</span>
-        <span>합리적인 견적 안내</span>
-        <span>온라인 예약 24시간 접수</span>
-        <span>에어컨 분해청소 전문</span>
-        <span>내부 오염 확인</span>
-        <span>청소 전·후 확인</span>
-        <span>꼼꼼한 마무리</span>
-        <span>합리적인 견적 안내</span>
-        <span>온라인 예약 24시간 접수</span>
-    </div>
-</div>
-
-
-<!-- HERO -->
-
 <section class="hero">
-
-    <div class="hero-blob b1"></div>
-    <div class="hero-blob b2"></div>
-    <div class="hero-blob b3"></div>
-
-    <div class="container"
-         style="display:flex;align-items:center;gap:40px;">
-
-        <div class="hero-content">
-
-            <div class="live-badge">
-                <span class="pulse-dot"></span>
-                온라인 예약 24시간 접수중
-            </div>
-
-            <span class="badge">
-                AIR CONDITIONER CLEANING SPECIALIST
-            </span>
-
-            <h1>
-                에어컨은<br>
-                <strong>보이는 곳보다</strong><br>
-                안쪽이 중요합니다.
-            </h1>
-
-            <p>
-                팡이케어는 에어컨 청소에 집중합니다.<br>
-                겉만 닦는 청소가 아니라 내부 오염까지 꼼꼼하게 확인하고
-                깨끗하게 관리합니다.
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#contact"
-                   class="btn btn-primary">
-                    에어컨 청소 예약하기
-                </a>
-
-                <a href="tel:01056411192"
-                   class="btn btn-secondary">
-                    전화 상담하기
-                </a>
-
-            </div>
-
+    <div class="container hero-content">
+        <p class="hero-kicker">에어컨 분해청소 전문</p>
+        <h1>보이지 않는 곳까지<strong>깨끗하게.</strong></h1>
+        <div class="hero-buttons">
+            <a href="#contact" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18M8 15h1m5 0h1"/></svg>
+                에어컨 청소 예약하기
+            </a>
+            <a href="tel:01056411192" class="btn btn-secondary">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4l2 5-3 2c1 3 4 6 7 7l2-3 5 2v4c-1 4-10-1-13-4S0 4 4 3Z"/></svg>
+                전화 상담하기
+            </a>
         </div>
-
-
-        <div class="hero-card">
-
-            <div class="aircon-box">
-
-                <div class="aircon">
-                    <img src="images/hero-before-after.jpg" alt="에어컨 청소 전후 비교" class="aircon-photo" id="heroPhoto">
-                </div>
-
-                <h3>
-                    팡이케어
-                </h3>
-
-                <p>
-                    에어컨 청소 하나에 집중합니다.
-                    필요한 부분을 제대로 청소하는 것,
-                    그것이 팡이케어가 생각하는 전문성입니다.
-                </p>
-
-            </div>
-
-        </div>
-
     </div>
-
 </section>
-
-
-<!-- TRUST -->
-
-<div class="trust">
-
-    <div class="container trust-grid">
-
-        <div class="trust-item">
-            <strong>에어컨 청소 전문</strong>
-            <span>한 가지 서비스에 집중</span>
-        </div>
-
-        <div class="trust-item">
-            <strong>분해 세척 중심</strong>
-            <span>내부 오염까지 확인</span>
-        </div>
-
-        <div class="trust-item">
-            <strong>상담 후 진행</strong>
-            <span>제품 상태에 맞춰 안내</span>
-        </div>
-
-    </div>
-
-</div>
-
+<details class="hero-proof">
+    <summary>에어컨 청소 전후 사진 보기</summary>
+    <img src="images/hero-before-after.jpg" alt="에어컨 청소 전후 비교" id="heroPhoto" loading="lazy">
+    <p>팡이케어는 에어컨 내부 오염까지 꼼꼼하게 확인하고 깨끗하게 관리합니다.</p>
+</details>
+<script>
+{
+    const toggle = document.querySelector(".menu-toggle");
+    function setMenu(open){
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    }
+    document.addEventListener("click", event => {
+        setMenu(toggle.contains(event.target) && toggle.getAttribute("aria-expanded") !== "true");
+    });
+    document.addEventListener("keydown", event => {
+        if(event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true"){
+            setMenu(false);
+            toggle.focus();
+        }
+    });
+}
+</script>
 
 <!-- SERVICE -->
 
