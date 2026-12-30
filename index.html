@@ -1574,6 +1574,7 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
                         <select id="preferredTime" required>
                             <option value="">날짜를 먼저 선택해주세요</option>
                         </select>
+                        <small id="slotNotice" role="status"></small>
                     </div>
                 </div>
 
@@ -1735,7 +1736,7 @@ footer:before{content:"";position:absolute;top:0;left:0;right:0;height:2px;backg
 
 
 <script src="sheet-config.js"></script>
-<script src="reservations-api.js"></script>
+<script src="reservations-api.js?v=period1"></script>
 
 <script>
 
@@ -1864,6 +1865,8 @@ if ("ResizeObserver" in window) {
 async function refreshTimeSlots(){
     const date = document.getElementById("preferredDate").value;
     const select = document.getElementById("preferredTime");
+    const notice = document.getElementById("slotNotice");
+    notice.textContent = "";
     const current = select.value;
 
     if(!date){
@@ -1875,26 +1878,27 @@ async function refreshTimeSlots(){
 
     let list;
     try{
-        list = await apiList();
+        list = await apiList({fresh:true});
     }catch(err){
+        if(document.getElementById("preferredDate").value !== date) return;
         select.innerHTML = '<option value="">시간 목록을 불러오지 못했습니다</option>';
         return;
     }
 
-    const booked = new Set(
-        list
-        .filter(r => r.date === date && r.status !== "cancelled")
-        .map(r => r.time)
-    );
+    if(document.getElementById("preferredDate").value !== date) return;
+    const capacity = dayCapacity(list, date);
+    notice.textContent = Object.keys(PERIOD_LIMIT).map(p =>
+        p + (capacity.full(p) ? " 마감" : " " + (PERIOD_LIMIT[p]-capacity.counts[p]) + "건 가능")
+    ).join(" · ");
 
     select.innerHTML = '<option value="">시간을 선택해주세요</option>' +
         TIME_SLOTS.map(t =>
-            `<option value="${t}" ${booked.has(t) ? "disabled" : ""}>
-                ${t} ${booked.has(t) ? "(예약마감)" : ""}
+            `<option value="${t}" ${capacity.closed(t) ? "disabled" : ""}>
+                ${t} ${capacity.closed(t) ? "(예약마감)" : ""}
             </option>`
         ).join("");
 
-    if(!booked.has(current) && TIME_SLOTS.includes(current)){
+    if(!capacity.closed(current) && TIME_SLOTS.includes(current)){
         select.value = current;
     }
 }
@@ -1928,14 +1932,9 @@ async function submitForm(event){
     submitBtn.innerText = "접수 중...";
 
     try{
-        const list = await apiList();
-
-        const alreadyBooked = list.some(
-            r => r.date === date && r.time === time && r.status !== "cancelled"
-        );
-
-        if(alreadyBooked){
-            showCustomAlert("죄송합니다. 선택하신 시간은 방금 다른 고객이 예약했습니다.\n다른 시간을 선택해주세요.");
+        const list = await apiList({fresh:true});
+        if(dayCapacity(list, date).closed(time)){
+            showCustomAlert("선택하신 시간대가 마감되었습니다. 다른 시간이나 날짜를 선택해주세요.");
             refreshTimeSlots();
             return;
         }
@@ -1961,7 +1960,10 @@ async function submitForm(event){
         refreshTimeSlots();
 
     }catch(err){
-        showCustomAlert("예약 접수 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.");
+        if(err.code === "SLOT_FULL"){
+            showCustomAlert("선택하신 시간대가 마감되었습니다. 다른 시간이나 날짜를 선택해주세요.");
+            refreshTimeSlots();
+        }else showCustomAlert("예약 접수 중 문제가 발생했습니다. 잠시 후 다시 시도해주세요.");
     }finally{
         submitBtn.disabled = false;
         submitBtn.innerText = "예약 신청하기";

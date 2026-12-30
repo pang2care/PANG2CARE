@@ -5,6 +5,21 @@
 */
 
 const TIME_SLOTS = ["09:00","10:00","11:00","12:00","13:00","14:00","15:00","16:00"];
+const PERIOD_LIMIT = { "오전": 1, "오후": 2 };
+function bookingPeriod(time){
+    return parseInt(time, 10) < 12 ? "오전" : "오후";
+}
+function dayCapacity(rows, date, excludeId){
+    const counts = { "오전": 0, "오후": 0 };
+    const booked = new Set();
+    for(const r of rows){
+        if(r.date !== date || r.status === "cancelled" || (excludeId && r.id === excludeId)) continue;
+        counts[bookingPeriod(r.time)]++;
+        booked.add(r.time);
+    }
+    const full = p => counts[p] >= PERIOD_LIMIT[p];
+    return {counts, booked, full, closed: t => booked.has(t) || full(bookingPeriod(t))};
+}
 
 function escapeHtml(value){
     return String(value == null ? "" : value)
@@ -35,6 +50,7 @@ const STATUS_COLOR = {
 
 async function apiList(params){
     const query = new URLSearchParams();
+    if(params && params.fresh) query.set("_", Date.now());
     if(params && params.phone) query.set("phone", params.phone);
     if(params && params.adminKey) query.set("adminKey", params.adminKey);
     const qs = query.toString();
@@ -56,14 +72,14 @@ function escapeHtml(value){
         .replace(/'/g, "&#39;");
 }
 
-async function apiCreate(data){
+async function apiCreate(data, adminKey){
     const res = await fetch(SHEET_API_URL, {
         method: "POST",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "create", data })
+        body: JSON.stringify({ action: "create", data, adminKey })
     });
     const json = await res.json();
-    if(!json.ok) throw new Error(json.error || "예약 등록에 실패했습니다.");
+    if(!json.ok) throw Object.assign(new Error(json.error || "예약 등록에 실패했습니다."), {code:json.code});
     return json.id;
 }
 

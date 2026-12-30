@@ -672,7 +672,7 @@ body{
 
 .calendar{
     display:grid;
-    grid-template-columns:repeat(7,1fr);
+    grid-template-columns:repeat(7,minmax(0,1fr));
     border-top:1px solid #e3e8eb;
     border-left:1px solid #e3e8eb;
 }
@@ -714,9 +714,16 @@ body{
     box-shadow:inset 0 0 0 2px #e07b39;
 }
 
-.day.empty-promo{
-    box-shadow:inset 0 0 0 2px #ff6b4a;
-}
+.day.has-bookings{background:#e6f7ff;border-top:4px solid #0073af}
+.day.fully-booked{background:#fff1ed;border-top-color:#bf3521}
+.day.today .day-number{text-decoration:underline 2px;text-underline-offset:2px}
+.slot-summary{display:flex;flex-wrap:wrap;gap:3px;margin:0 0 5px}
+.slot-summary span{flex:auto;text-align:center;background:#00679c;color:white;border-radius:5px;font-size:12px;font-weight:800;padding:3px 0}
+.slot-summary .full{background:#b52d1c}
+.slot-summary .free{background:#fff;color:#385465}
+.slot-guide{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;font-size:12px;color:#375269}
+.slot-guide b:first-child{color:#00679c}
+.slot-guide b:last-child{color:#b52d1c}
 
 .promo-tag{
     display:inline-block;
@@ -1101,6 +1108,9 @@ textarea:focus{
     .calendar-box{ padding:10px; }
     .calendar-title h2{ font-size:18px; min-width:100px; }
     .day{ min-height:90px; padding:4px; }
+    .week{padding:10px 0}
+    .day .slot-summary span{width:100%;font-size:10px;letter-spacing:-.6px}
+    .day .promo-tag{padding:2px 0;font-size:9px}
     .day-number{ font-size:11px; }
     .reservation{ font-size:9px; padding:3px; }
     .legend{ gap:8px; }
@@ -1305,6 +1315,11 @@ textarea:focus{
 
                 </div>
 
+                <div class="slot-guide">
+                    <b>파랑 · 예약 있음</b>
+                    <span>오전 1건 / 오후 2건 기준</span>
+                    <b>빨강 · 고객 접수 마감</b>
+                </div>
                 <div class="calendar">
                     <div class="week">일</div>
                     <div class="week">월</div>
@@ -1907,7 +1922,7 @@ textarea:focus{
 
 
 <script src="sheet-config.js"></script>
-<script src="reservations-api.js"></script>
+<script src="reservations-api.js?v=period1"></script>
 
 <script>
 
@@ -2217,6 +2232,16 @@ function renderCalendar(){
         day.onclick = function(){ openDay(dateString); };
 
         let html = `<div class="day-number">${d}</div>`;
+        if(activeCount){
+            const slots = dayCapacity(list, dateString);
+            day.classList.add("has-bookings");
+            day.classList.toggle("fully-booked", Object.keys(PERIOD_LIMIT).every(slots.full));
+            html += '<div class="slot-summary">' + Object.keys(PERIOD_LIMIT).map(p => {
+                const count = slots.counts[p];
+                const style = slots.full(p) ? "full" : count ? "" : "free";
+                return `<span class="${style}" aria-label="${p} ${count}건 ${slots.full(p) ? '마감' : ''}">${p} ${count}/${PERIOD_LIMIT[p]}</span>`;
+            }).join("") + '</div>';
+        }
 
         const maxShow = 5;
 
@@ -2263,15 +2288,12 @@ function refreshAdminTimeOptions(){
 
     const editId = document.getElementById("editId").value;
 
-    const booked = new Set(
-        reservations
-        .filter(r => r.date === date && r.status !== "cancelled" && r.id !== editId)
-        .map(r => r.time)
-    );
+    const slots = dayCapacity(reservations, date, editId);
+    const booked = slots.booked;
 
     select.innerHTML = TIME_SLOTS.map(t =>
         `<option value="${t}" ${booked.has(t) ? "disabled" : ""}>
-            ${t} ${booked.has(t) ? "(예약마감)" : ""}
+            ${t} ${booked.has(t) ? "(예약됨)" : slots.full(bookingPeriod(t)) ? "(관리자 추가)" : ""}
         </option>`
     ).join("");
 
@@ -2328,7 +2350,7 @@ async function saveReservation(e){
         if(existing){
             await apiUpdate(id, data, getAdminKey());
         }else{
-            await apiCreate(data);
+            await apiCreate(data, getAdminKey());
         }
 
         closeModal();
